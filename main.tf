@@ -13,5 +13,15 @@ resource "azurerm_log_analytics_storage_insights" "log_analytics_storage_insight
   workspace_id         = each.value.workspace_id
   blob_container_names = each.value.blob_container_names
   table_names          = each.value.table_names
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      delete = timeouts.value.delete
+      read   = timeouts.value.read
+      update = timeouts.value.update
+    }
+  }
 }
 
