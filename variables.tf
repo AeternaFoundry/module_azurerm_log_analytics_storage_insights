@@ -44,5 +44,13 @@ EOT
     ])
     error_message = "must set storage_account_key, or both storage_account_key_key_vault_id and storage_account_key_key_vault_secret_name"
   }
+  validation {
+    condition = alltrue([
+      for k, v in var.log_analytics_storage_insights : (
+        (v.storage_account_key_key_vault_id == null) == (v.storage_account_key_key_vault_secret_name == null)
+      )
+    ])
+    error_message = "must set both storage_account_key_key_vault_id and storage_account_key_key_vault_secret_name, or neither"
+  }
 }
 
